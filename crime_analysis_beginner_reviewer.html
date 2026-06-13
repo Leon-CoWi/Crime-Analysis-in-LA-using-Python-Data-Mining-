@@ -1,0 +1,432 @@
+
+<h2 class="sr-only">Crime Analysis Final Project — Beginner Reviewer for Data Mining Students</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.reviewer { max-width: 680px; padding: 0 0 2rem; }
+.hero { background: #E1F5EE; border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; border: 0.5px solid #5DCAA5; }
+.hero h1 { font-size: 20px; font-weight: 500; color: #085041; margin-bottom: 6px; }
+.hero p { font-size: 13px; color: #0F6E56; line-height: 1.6; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.tag-green { background: #C0DD97; color: #3B6D11; }
+.tag-teal { background: #9FE1CB; color: #085041; }
+.tag-blue { background: #B5D4F4; color: #0C447C; }
+
+.section { margin-bottom: 1.25rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); overflow: hidden; }
+.sec-header { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; cursor: pointer; user-select: none; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.sec-header:hover { background: var(--color-background-secondary); }
+.sec-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+.sec-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.badge-intro { background: #E6F1FB; color: #185FA5; }
+.badge-data { background: #EEEDFE; color: #534AB7; }
+.badge-prep { background: #FAEEDA; color: #854F0B; }
+.badge-insight { background: #E1F5EE; color: #0F6E56; }
+.badge-viz { background: #FAECE7; color: #993C1D; }
+.chevron { font-size: 14px; color: var(--color-text-secondary); transition: transform 0.2s; }
+.chevron.open { transform: rotate(180deg); }
+.sec-body { padding: 1rem 1.1rem; display: none; }
+.sec-body.open { display: block; }
+
+.explain-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; margin-bottom: 0.9rem; }
+.explain-box h4 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.explain-box p, .explain-box li { font-size: 13px; color: var(--color-text-primary); line-height: 1.65; }
+.explain-box ul { padding-left: 1.2rem; }
+.explain-box li { margin-bottom: 4px; }
+
+.why-box { border-left: 3px solid #1D9E75; padding: 0.7rem 0.9rem; background: #E1F5EE; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; margin-bottom: 0.9rem; }
+.why-box p { font-size: 13px; color: #085041; line-height: 1.6; }
+.why-box strong { color: #0F6E56; }
+
+.tip-box { border-left: 3px solid #378ADD; padding: 0.7rem 0.9rem; background: #E6F1FB; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; margin-bottom: 0.9rem; }
+.tip-box p { font-size: 13px; color: #0C447C; line-height: 1.6; }
+
+.col-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 0.9rem; }
+.col-table thead tr { background: var(--color-background-secondary); }
+.col-table th { padding: 7px 10px; text-align: left; font-weight: 500; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+.col-table td { padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; }
+.col-table tr:last-child td { border-bottom: none; }
+.col-name { font-family: var(--font-mono); font-size: 11.5px; background: var(--color-background-secondary); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+.col-real { font-weight: 500; }
+
+.pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0.9rem; }
+.pkg-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.7rem 0.85rem; }
+.pkg-name { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: #185FA5; margin-bottom: 4px; }
+.pkg-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.step-list { list-style: none; padding: 0; margin-bottom: 0.9rem; }
+.step-item { display: flex; gap: 10px; margin-bottom: 0.7rem; align-items: flex-start; }
+.step-num { min-width: 22px; height: 22px; border-radius: 50%; background: #EEEDFE; color: #534AB7; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.step-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; }
+.step-text strong { font-weight: 500; color: var(--color-text-primary); }
+
+.insight-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.8rem 1rem; margin-bottom: 0.8rem; }
+.insight-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.insight-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.insight-q { font-size: 12.5px; color: #185FA5; margin-bottom: 8px; }
+.insight-body { font-size: 12.5px; color: var(--color-text-primary); line-height: 1.65; }
+.viz-pill { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; margin: 3px 3px 0 0; }
+
+.footer-note { text-align: center; font-size: 12px; color: var(--color-text-secondary); padding-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); margin-top: 1rem; }
+</style>
+
+<div class="reviewer">
+  <div class="hero">
+    <h1>CMPSC172 — Data Mining | Crime Analysis Final Project</h1>
+    <p>A beginner-friendly reviewer covering every part of this project — from background to each insight. Tap any section to expand it.</p>
+    <div class="tag-row">
+      <span class="tag tag-green">Data Mining</span>
+      <span class="tag tag-teal">Los Angeles Crime Dataset</span>
+      <span class="tag tag-blue">5 Insights</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="sec-header" onclick="toggle('s1')">
+      <div class="sec-title"><i class="ti ti-book" aria-hidden="true"></i> Background &amp; Project Goals <span class="sec-badge badge-intro">Introduction</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s1"></i>
+    </div>
+    <div class="sec-body" id="body-s1">
+      <div class="explain-box">
+        <h4>What is this project about?</h4>
+        <p>This project mines a real crime dataset from Los Angeles (2020–present) to discover patterns in criminal activity. Instead of just looking at numbers, it uses data mining techniques to answer five specific questions about where crimes happen, what types occur most, and who the victims are.</p>
+      </div>
+      <div class="why-box">
+        <p><strong>Why crime data?</strong> Crime datasets are ideal for data mining because they contain many attributes (location, crime type, victim info, weapons) that let us explore patterns. The findings can actually help real-world decisions like where to assign police officers or which communities need more support.</p>
+      </div>
+      <div class="explain-box">
+        <h4>The 5 questions this project answers</h4>
+        <ul>
+          <li><strong>Q1 — Geographical Crime Distribution:</strong> Which areas have the most crimes?</li>
+          <li><strong>Q2 — Most Common Crime Types:</strong> What crimes happen most often?</li>
+          <li><strong>Q3 — Victim Age &amp; Gender Patterns:</strong> Are certain groups more affected?</li>
+          <li><strong>Q4 — Weapon and Crime Relationship:</strong> Which weapons are linked to which crimes?</li>
+          <li><strong>Q5 — Weapon-Specific Crime Association:</strong> For each crime, which weapon is used most?</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p><strong>Tip for your presentation:</strong> Start by explaining WHY you picked this dataset. Saying "crime data has many attributes that make it rich for data mining" shows you understand the subject, not just the code.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="sec-header" onclick="toggle('s2')">
+      <div class="sec-title"><i class="ti ti-database" aria-hidden="true"></i> Dataset &amp; Column Definitions <span class="sec-badge badge-data">Dataset</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s2"></i>
+    </div>
+    <div class="sec-body" id="body-s2">
+      <div class="explain-box">
+        <h4>About the dataset</h4>
+        <p>The dataset is <strong>Crime Data from 2020 to Present</strong>, published by the Los Angeles Police Department (LAPD) on the LA Open Data Portal. It is publicly available and updated regularly. Each row represents one crime incident reported in Los Angeles.</p>
+      </div>
+      <div class="why-box">
+        <p><strong>Why this dataset?</strong> It is a real-world, publicly available dataset with hundreds of thousands of records. This makes it statistically meaningful — patterns you find are backed by actual data, not a small sample.</p>
+      </div>
+      <table class="col-table">
+        <thead>
+          <tr>
+            <th>Column Name (in code)</th>
+            <th>Real Name / Full Meaning</th>
+            <th>What it contains</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="col-name">AREA NAME</span></td>
+            <td class="col-real">Geographic Patrol Area Name</td>
+            <td>The neighborhood or police district where the crime happened (e.g., "Central", "Hollywood", "Newton")</td>
+          </tr>
+          <tr>
+            <td><span class="col-name">Crm Cd Desc</span></td>
+            <td class="col-real">Crime Code Description</td>
+            <td>A plain-English description of the type of crime (e.g., "THEFT OF IDENTITY", "BURGLARY")</td>
+          </tr>
+          <tr>
+            <td><span class="col-name">Vict Age</span></td>
+            <td class="col-real">Victim Age</td>
+            <td>The age of the crime victim as a number (e.g., 25, 40). Some rows have 0 or negative — these are data errors that need to be cleaned.</td>
+          </tr>
+          <tr>
+            <td><span class="col-name">Vict Sex</span></td>
+            <td class="col-real">Victim Sex / Gender</td>
+            <td>The gender of the victim: <strong>M</strong> = Male, <strong>F</strong> = Female, <strong>X</strong> = Unknown or Non-binary</td>
+          </tr>
+          <tr>
+            <td><span class="col-name">Weapon Desc</span></td>
+            <td class="col-real">Weapon Description</td>
+            <td>A description of the weapon used in the crime (e.g., "STRONG-ARM", "HAND GUN"). Can be empty if no weapon was used.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <p><strong>Tip:</strong> If someone asks "what does Crm Cd Desc mean?", the answer is: it is the column that stores a text label for the type of crime. The abbreviations are just how the LAPD named the columns — the full meaning is in the description above.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="sec-header" onclick="toggle('s3')">
+      <div class="sec-title"><i class="ti ti-packages" aria-hidden="true"></i> Python Libraries Used <span class="sec-badge badge-data">Packages</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s3"></i>
+    </div>
+    <div class="sec-body" id="body-s3">
+      <div class="explain-box">
+        <h4>Why do we need libraries?</h4>
+        <p>Python by itself can do basic math and logic, but libraries give us ready-made tools for reading large files, doing statistics, and drawing charts — without writing those tools from scratch.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div class="pkg-name">pandas</div>
+          <div class="pkg-desc">The main tool for loading and working with tabular data (like a spreadsheet). Used to filter rows, group data, and count records.</div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">numpy</div>
+          <div class="pkg-desc">Stands for "Numerical Python." Used for math operations like averaging ages and positioning bars on charts.</div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">matplotlib.pyplot</div>
+          <div class="pkg-desc">The core chart-drawing library. Used to create bar charts, histograms, pie charts, and bubble charts.</div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">seaborn</div>
+          <div class="pkg-desc">Built on top of matplotlib. Specifically used for the heatmap in Insight 4 because it creates cleaner grid visualizations.</div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">warnings</div>
+          <div class="pkg-desc">A built-in Python module used to suppress minor warning messages so the notebook output looks clean and readable.</div>
+        </div>
+      </div>
+      <div class="why-box">
+        <p><strong>Key distinction:</strong> Seaborn is NOT a replacement for matplotlib — it is built on top of it. You need matplotlib to be installed for seaborn to work. We use seaborn specifically for the heatmap because it makes that kind of grid chart much easier to create.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="sec-header" onclick="toggle('s4')">
+      <div class="sec-title"><i class="ti ti-adjustments" aria-hidden="true"></i> Data Preprocessing (Cleaning) <span class="sec-badge badge-prep">Preprocessing</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s4"></i>
+    </div>
+    <div class="sec-body" id="body-s4">
+      <div class="explain-box">
+        <h4>What is preprocessing and why is it needed?</h4>
+        <p>Real-world datasets are messy. Before you analyze data, you need to clean it — remove or fix entries that are wrong, missing, or unusable. If you skip preprocessing, your charts and insights will be based on bad data, making your conclusions wrong.</p>
+      </div>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Inspect the dataset</strong> — Check how many rows and columns there are, and list the column names. This is always the first step so you know what you're working with before touching anything.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Check for missing values</strong> — Find which columns have empty (null) cells and how many. Knowing this helps decide which rows to drop later and prevents errors when analyzing.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Filter invalid victim ages</strong> — The <span class="col-name">Vict Age</span> column sometimes has 0 or negative numbers, which are data entry errors. We keep only ages between 1 and 100 for any analysis that uses age.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Filter valid gender values</strong> — We keep only <strong>M (Male)</strong> and <strong>F (Female)</strong> for gender-based charts in Insight 3. The <strong>X (Unknown)</strong> entries are excluded to make the gender comparison clear.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>Drop rows with missing weapon or crime type</strong> — Insights 4 and 5 require both the weapon and crime columns to have values. Rows missing either one are removed for those specific analyses.</div>
+        </li>
+      </ul>
+      <div class="tip-box">
+        <p><strong>Important concept:</strong> Notice that the project doesn't delete rows globally — it creates different cleaned versions of the data for different questions. <span class="col-name">df_age_clean</span> is used for age questions, <span class="col-name">df_weapon</span> for weapon questions. This is good practice because it preserves as much data as possible for each analysis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="sec-header" onclick="toggle('s5')">
+      <div class="sec-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Insight 1 — Geographical Crime Distribution <span class="sec-badge badge-insight">Insight</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s5"></i>
+    </div>
+    <div class="sec-body" id="body-s5">
+      <div class="insight-card">
+        <div class="insight-label">Question</div>
+        <div class="insight-q">Which areas in Los Angeles have the highest number of recorded crimes?</div>
+        <div class="insight-label">Method</div>
+        <div class="insight-body">Count the number of crimes per patrol area using <code>value_counts()</code>, then take the top 15. Display the result as a <strong>horizontal bar chart</strong>.</div>
+      </div>
+      <div class="why-box">
+        <p><strong>Why a horizontal bar chart?</strong> The area names (like "77th Street", "Southeast", "Hollywood") are long text labels. If you use vertical bars, those labels would overlap and become unreadable. Horizontal bars give each label its own row, making it easy to compare values and read every name clearly.</p>
+      </div>
+      <div class="explain-box">
+        <h4>What to say about the result</h4>
+        <ul>
+          <li>The top area significantly outpaces the others — this suggests resources or interventions may be most needed there.</li>
+          <li>Geographic concentration of crime often reflects underlying economic or social factors in those neighborhoods.</li>
+          <li>This finding alone can guide police resource allocation decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="sec-header" onclick="toggle('s6')">
+      <div class="sec-title"><i class="ti ti-chart-pie" aria-hidden="true"></i> Insight 2 — Most Common Crime Types <span class="sec-badge badge-insight">Insight</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s6"></i>
+    </div>
+    <div class="sec-body" id="body-s6">
+      <div class="insight-card">
+        <div class="insight-label">Question</div>
+        <div class="insight-q">What are the most frequently occurring types of crime in the dataset?</div>
+        <div class="insight-label">Visualizations used</div>
+        <div style="margin-top:4px">
+          <span class="viz-pill" style="background:#E6F1FB;color:#185FA5">Bar chart — exact counts of top 10</span>
+          <span class="viz-pill" style="background:#EEEDFE;color:#534AB7">Pie chart — proportional share of top 6</span>
+        </div>
+      </div>
+      <div class="why-box">
+        <p><strong>Why both charts?</strong> Bar charts are better for reading exact numbers and comparing values side by side. Pie charts quickly show proportions — what percentage of all crimes each type represents. Together, they give a more complete picture than either chart alone.</p>
+      </div>
+      <div class="explain-box">
+        <h4>Key concept: The Pareto Principle in crime</h4>
+        <p>The finding that a small number of crime types account for a large share of all incidents is similar to the Pareto Principle (also called the 80/20 rule). Most frequent crimes tend to be property crimes (theft, burglary) rather than violent crimes. Knowing this helps law enforcement decide where to focus their efforts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="sec-header" onclick="toggle('s7')">
+      <div class="sec-title"><i class="ti ti-users" aria-hidden="true"></i> Insight 3 — Victim Age &amp; Gender Patterns <span class="sec-badge badge-insight">Insight</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s7"></i>
+    </div>
+    <div class="sec-body" id="body-s7">
+      <div class="insight-card">
+        <div class="insight-label">Question</div>
+        <div class="insight-q">Are certain age groups or genders more frequently victims of crime?</div>
+        <div class="insight-label">Visualizations used</div>
+        <div style="margin-top:4px">
+          <span class="viz-pill" style="background:#E1F5EE;color:#0F6E56">Histogram + KDE curve</span>
+          <span class="viz-pill" style="background:#FAEEDA;color:#854F0B">Grouped bar chart by age group</span>
+        </div>
+      </div>
+      <div class="why-box">
+        <p><strong>What is a KDE curve?</strong> KDE stands for Kernel Density Estimate. Think of it as a smoothed version of the histogram — instead of spiky bars, it draws a continuous curve that shows the overall shape of the age distribution. This makes it much easier to compare how the age pattern of male victims compares to female victims on the same chart.</p>
+      </div>
+      <div class="explain-box">
+        <h4>Why create age groups?</h4>
+        <p>Grouping ages into ranges (Under 18, 18–25, 26–35, etc.) using <code>pd.cut()</code> simplifies the comparison. Instead of comparing 100 different ages, we compare 6 meaningful life-stage buckets. This makes the grouped bar chart readable and the findings easier to explain.</p>
+      </div>
+      <div class="explain-box">
+        <h4>What to say about the result</h4>
+        <ul>
+          <li>Victims are most commonly in the 25–50 age range — the most active demographic in public life.</li>
+          <li>Male and female victim age distributions have similar shapes, but counts differ.</li>
+          <li>Younger groups (18–35) have a higher proportion of male victims; the gap narrows with older age groups.</li>
+          <li>These differences likely reflect lifestyle, occupation, and exposure to risk.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="sec-header" onclick="toggle('s8')">
+      <div class="sec-title"><i class="ti ti-grid-dots" aria-hidden="true"></i> Insight 4 — Weapon and Crime Relationship <span class="sec-badge badge-insight">Insight</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s8"></i>
+    </div>
+    <div class="sec-body" id="body-s8">
+      <div class="insight-card">
+        <div class="insight-label">Question</div>
+        <div class="insight-q">Which weapons are most commonly associated with specific types of crime?</div>
+        <div class="insight-label">Visualization used</div>
+        <div style="margin-top:4px">
+          <span class="viz-pill" style="background:#FAECE7;color:#993C1D">Heatmap (seaborn)</span>
+        </div>
+      </div>
+      <div class="why-box">
+        <p><strong>Why a heatmap?</strong> A heatmap is perfect when you need to compare two categorical variables at the same time. Rows = weapon types, columns = crime types, cell color = how often that combination occurred. Darker colors = more frequent. This lets you spot patterns instantly without reading a table of hundreds of numbers.</p>
+      </div>
+      <div class="explain-box">
+        <h4>What is a pivot table?</h4>
+        <p>The code uses <code>groupby()</code> and <code>unstack()</code> to create a pivot table — a summary table that cross-tabulates two columns. Rows become weapon types, columns become crime types, and each cell holds the count of how many times that combination appeared. The heatmap then visualizes this pivot table.</p>
+      </div>
+      <div class="explain-box">
+        <h4>What to say about the result</h4>
+        <ul>
+          <li>"Strong-arm" (hands, fists, feet) dominates assault and robbery categories.</li>
+          <li>Firearms appear more in serious violent crimes.</li>
+          <li>Many cells are empty or near-zero — not all weapon-crime combos are common. This clustering is a key finding for crime profiling.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s9">
+    <div class="sec-header" onclick="toggle('s9')">
+      <div class="sec-title"><i class="ti ti-circles" aria-hidden="true"></i> Insight 5 — Weapons Per Crime Type <span class="sec-badge badge-insight">Insight</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s9"></i>
+    </div>
+    <div class="sec-body" id="body-s9">
+      <div class="insight-card">
+        <div class="insight-label">Question</div>
+        <div class="insight-q">For each major crime type, which specific weapons appear most often?</div>
+        <div class="insight-label">Visualizations used</div>
+        <div style="margin-top:4px">
+          <span class="viz-pill" style="background:#EAF3DE;color:#3B6D11">Stacked bar chart</span>
+          <span class="viz-pill" style="background:#FAEEDA;color:#854F0B">Bubble chart</span>
+        </div>
+      </div>
+      <div class="why-box">
+        <p><strong>Why both charts again?</strong> The stacked bar chart shows the total number of crimes for each crime type, broken into colored segments by weapon. The bubble chart lets you compare specific weapon-crime pairings across all crimes at once — bigger bubble = more common. Each chart shows something the other can't.</p>
+      </div>
+      <div class="explain-box">
+        <h4>How does the bubble chart work?</h4>
+        <p>Each bubble is placed at an (x, y) position where x = weapon type and y = crime type. The size of the bubble is proportional to the count for that pairing, calculated as <code>count / max_count * 1500</code>. This scaling makes the largest combination fill a fixed area, and all others shrink proportionally.</p>
+      </div>
+      <div class="explain-box">
+        <h4>What to say about the result</h4>
+        <ul>
+          <li>A single dominant weapon tends to account for the majority of incidents in most crime types.</li>
+          <li>Crimes with several medium-sized bubbles across different weapons suggest a more varied pattern.</li>
+          <li>These weapon-crime profiles could guide targeted prevention strategies for law enforcement.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s10">
+    <div class="sec-header" onclick="toggle('s10')">
+      <div class="sec-title"><i class="ti ti-bulb" aria-hidden="true"></i> Key Concepts to Know for Presentation <span class="sec-badge badge-viz">Review</span></div>
+      <i class="ti ti-chevron-down chevron" id="chev-s10"></i>
+    </div>
+    <div class="sec-body" id="body-s10">
+      <div class="explain-box">
+        <h4>Concepts you should be able to explain</h4>
+        <ul>
+          <li><strong>Data mining</strong> — The process of discovering patterns and useful information from large datasets.</li>
+          <li><strong>Preprocessing</strong> — Cleaning and preparing raw data before analysis to remove errors and inconsistencies.</li>
+          <li><strong>Missing values</strong> — Empty cells in a dataset. They need to be handled (dropped or filled) before analysis.</li>
+          <li><strong>value_counts()</strong> — A pandas function that counts how many times each unique value appears in a column.</li>
+          <li><strong>pd.cut()</strong> — Groups continuous numbers (like ages) into discrete bins/ranges.</li>
+          <li><strong>groupby() + unstack()</strong> — Groups data by two columns and creates a pivot table.</li>
+          <li><strong>KDE (Kernel Density Estimate)</strong> — A smoothed curve that shows the shape/distribution of a numerical variable.</li>
+          <li><strong>Heatmap</strong> — A grid visualization where color intensity encodes a numerical value for two categorical variables.</li>
+          <li><strong>Pivot table</strong> — A summary table that shows the relationship between two categorical columns as rows and columns.</li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <p><strong>Common question from professors:</strong> "Why did you choose that specific chart type?" — Always be ready to explain what each visualization does well and why it fits the data better than alternatives. The project already has great answers for each one!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">CMPSC172 Final Project Reviewer — Crime Analysis &amp; Data Mining</div>
+</div>
+
+<script>
+function toggle(id) {
+  const body = document.getElementById('body-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+</script>
